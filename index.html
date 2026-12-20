@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
-<!-- Sécurité affichage drapeaux si style.css n'est pas encore mis à jour -->
+<!-- Styles de secours pour les drapeaux + section Whitepaper -->
 <style>
   .lang-switch {
     display: inline-flex !important;
@@ -60,6 +60,73 @@
     opacity: 1;
     transform: scale(1.05);
   }
+
+  /* Whitepaper */
+  .wp-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+  }
+  .wp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .wp-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem;
+  }
+  .wp-card h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--gold);
+  }
+  .wp-card p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .wp-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+  .wp-note {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  @media print {
+    nav, .ca-bar, .hero, .about-grid .mascot, .community-cta, .meme-gallery,
+    .wp-actions, .cta-section, footer .footer-links, .toast, .menu-toggle {
+      display: none !important;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .wp-box, .wp-card, .tok-card, .step, .phase, .transparency {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #ccc !important;
+      box-shadow: none !important;
+    }
+    .wp-card p, .tok-desc, .step p, .phase li, .trust-item p {
+      color: #222 !important;
+    }
+    h2, h3, h4, .tok-value {
+      color: #000 !important;
+      -webkit-text-fill-color: #000 !important;
+    }
+  }
 </style>
 </head>
 
@@ -83,6 +150,7 @@
       <a href="#about" data-i18n="nav_about">À propos</a>
       <a href="#tokenomics" data-i18n="nav_tokenomics">Tokenomics</a>
       <a href="#transparency" data-i18n="nav_transparency">Transparence</a>
+      <a href="#whitepaper" data-i18n="nav_whitepaper">Whitepaper</a>
       <a href="#buy" data-i18n="nav_buy">Acheter</a>
       <a href="#community" data-i18n="nav_community">Communauté</a>
 
@@ -139,6 +207,7 @@
       <p data-i18n-html="about_p2">Pas de promesse de rendement. Pas de faux roadmap. Pas de "utility" inventée. Juste une <strong>communauté</strong>, une <strong>culture</strong>, et des <strong>mèmes</strong>.</p>
       <p data-i18n="about_p3">GarbaCoin, c'est le garba du Web3 : accessible, populaire, authentique. On construit ensemble le memecoin le plus populaire d'Afrique de l'Ouest, un mème à la fois.</p>
       <div class="hero-cta" style="justify-content:flex-start; margin-top:1.5rem; margin-bottom:0;">
+        <a href="#whitepaper" class="btn btn-outline" data-i18n="about_wp_btn">📄 Lire le Whitepaper</a>
         <a href="#community" class="btn btn-primary" data-i18n="about_cta">Rejoindre le Garbadrome</a>
       </div>
     </div>
@@ -215,6 +284,51 @@
     </div>
     <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted);" data-i18n-html="trust_warning">
       ⚠️ <strong>$GARBA est un memecoin.</strong> Il n'a aucune utilité financière. N'investis que ce que tu peux te permettre de perdre.
+    </p>
+  </div>
+</section>
+
+<!-- WHITEPAPER / LITEPAPER -->
+<section id="whitepaper" class="section">
+  <div class="section-head reveal">
+    <h2 data-i18n="wp_title">📄 Whitepaper / Litepaper</h2>
+    <p data-i18n="wp_sub">GarbaCoin ($GARBA) — Manifeste culturel et spécifications techniques du memecoin ivoirien sur Solana.</p>
+  </div>
+
+  <div class="wp-box reveal">
+    <div class="wp-grid">
+      <div class="wp-card">
+        <h4 data-i18n="wp_1_title">1. Résumé</h4>
+        <p data-i18n="wp_1_desc">$GARBA est un memecoin communautaire et culturel sur Solana, inspiré du garba d'Abidjan. Objectif : fédérer la diaspora et les passionnés de Web3 autour d'une identité africaine forte, sans promesse de rendement.</p>
+      </div>
+      <div class="wp-card">
+        <h4 data-i18n="wp_2_title">2. Vision & Culture</h4>
+        <p data-i18n="wp_2_desc">Le garba est un plat de rue populaire, accessible et rassembleur. GarbaCoin transpose ces valeurs dans le Web3 : accessibilité, humour, communauté et authenticité ivoirienne.</p>
+      </div>
+      <div class="wp-card">
+        <h4 data-i18n="wp_3_title">3. Tokenomics</h4>
+        <p data-i18n="wp_3_desc">Supply fixe de 1 000 000 000 $GARBA. 0 % d'achat créateur (Fair Launch), 0 % de taxes de trading. Lancement public équitable via Pump.fun sur Solana.</p>
+      </div>
+      <div class="wp-card">
+        <h4 data-i18n="wp_4_title">4. Transparence & Sécurité</h4>
+        <p data-i18n="wp_4_desc">Mint authority révoquée, liquidité gérée par la courbe de Pump.fun puis transférée automatiquement lors de la graduation. Aucune allocation cachée ni vesting secret.</p>
+      </div>
+      <div class="wp-card">
+        <h4 data-i18n="wp_5_title">5. Feuille de route</h4>
+        <p data-i18n="wp_5_desc">Phase 1 : lancement Fair Launch. Phase 2 : Garbadrome, concours de mèmes et stickers. Phase 3 : visibilité DEXScreener/Birdeye et KOLs. Phase 4 : événements culturels et merch à Abidjan.</p>
+      </div>
+      <div class="wp-card">
+        <h4 data-i18n="wp_6_title">6. Avertissement</h4>
+        <p data-i18n="wp_6_desc">$GARBA est un memecoin sans utilité financière ni rendement attendu. Il s'agit d'un projet culturel et expérimental. N'investis que ce que tu peux te permettre de perdre. DYOR.</p>
+      </div>
+    </div>
+
+    <div class="wp-actions">
+      <button onclick="window.print()" class="btn btn-primary" data-i18n="wp_print_btn">📥 Télécharger / Imprimer en PDF</button>
+      <a href="#buy" class="btn btn-outline" data-i18n="wp_buy_btn">💰 Acheter $GARBA</a>
+    </div>
+    <p class="wp-note" data-i18n="wp_note">
+      Astuce : clique sur « Télécharger / Imprimer en PDF » puis choisis « Enregistrer au format PDF » dans ta boîte d'impression.
     </p>
   </div>
 </section>
@@ -355,6 +469,7 @@
     <a href="#about" data-i18n="nav_about">À propos</a>
     <a href="#tokenomics" data-i18n="nav_tokenomics">Tokenomics</a>
     <a href="#transparency" data-i18n="nav_transparency">Transparence</a>
+    <a href="#whitepaper" data-i18n="nav_whitepaper">Whitepaper</a>
     <a href="#buy" data-i18n="nav_buy">Acheter</a>
     <a data-config-href="twitter" href="#" target="_blank" rel="noopener">X</a>
     <a data-config-href="telegram" href="#" target="_blank" rel="noopener">Telegram</a>
@@ -383,6 +498,7 @@ const I18N = {
     nav_about: "À propos",
     nav_tokenomics: "Tokenomics",
     nav_transparency: "Transparence",
+    nav_whitepaper: "Whitepaper",
     nav_buy: "Acheter",
     nav_community: "Communauté",
     hero_badge: "🚀 Memecoin culturel sur Solana",
@@ -395,6 +511,7 @@ const I18N = {
     about_p1: "<strong>$GARBA</strong> est un memecoin né à Abidjan, inspiré du garba — ce plat de rue qui rassemble, qui nourrit et qui fait vibrer la Côte d'Ivoire.",
     about_p2: "Pas de promesse de rendement. Pas de faux roadmap. Pas de \"utility\" inventée. Juste une <strong>communauté</strong>, une <strong>culture</strong>, et des <strong>mèmes</strong>.",
     about_p3: "GarbaCoin, c'est le garba du Web3 : accessible, populaire, authentique. On construit ensemble le memecoin le plus populaire d'Afrique de l'Ouest, un mème à la fois.",
+    about_wp_btn: "📄 Lire le Whitepaper",
     about_cta: "Rejoindre le Garbadrome",
     tok_title: "Tokenomics",
     tok_sub: "Simple, transparent, lisible. Pas de magie, pas de vesting caché.",
@@ -417,6 +534,23 @@ const I18N = {
     trust_4_title: "Contrat vérifié",
     trust_4_link: "Voir sur Solscan →",
     trust_warning: "⚠️ <strong>$GARBA est un memecoin.</strong> Il n'a aucune utilité financière. N'investis que ce que tu peux te permettre de perdre.",
+    wp_title: "📄 Whitepaper / Litepaper",
+    wp_sub: "GarbaCoin ($GARBA) — Manifeste culturel et spécifications techniques du memecoin ivoirien sur Solana.",
+    wp_1_title: "1. Résumé",
+    wp_1_desc: "$GARBA est un memecoin communautaire et culturel sur Solana, inspiré du garba d'Abidjan. Objectif : fédérer la diaspora et les passionnés de Web3 autour d'une identité africaine forte, sans promesse de rendement.",
+    wp_2_title: "2. Vision & Culture",
+    wp_2_desc: "Le garba est un plat de rue populaire, accessible et rassembleur. GarbaCoin transpose ces valeurs dans le Web3 : accessibilité, humour, communauté et authenticité ivoirienne.",
+    wp_3_title: "3. Tokenomics",
+    wp_3_desc: "Supply fixe de 1 000 000 000 $GARBA. 0 % d'achat créateur (Fair Launch), 0 % de taxes de trading. Lancement public équitable via Pump.fun sur Solana.",
+    wp_4_title: "4. Transparence & Sécurité",
+    wp_4_desc: "Mint authority révoquée, liquidité gérée par la courbe de Pump.fun puis transférée automatiquement lors de la graduation. Aucune allocation cachée ni vesting secret.",
+    wp_5_title: "5. Feuille de route",
+    wp_5_desc: "Phase 1 : lancement Fair Launch. Phase 2 : Garbadrome, concours de mèmes et stickers. Phase 3 : visibilité DEXScreener/Birdeye et KOLs. Phase 4 : événements culturels et merch à Abidjan.",
+    wp_6_title: "6. Avertissement",
+    wp_6_desc: "$GARBA est un memecoin sans utilité financière ni rendement attendu. Il s'agit d'un projet culturel et expérimental. N'investis que ce que tu peux te permettre de perdre. DYOR.",
+    wp_print_btn: "📥 Télécharger / Imprimer en PDF",
+    wp_buy_btn: "💰 Acheter $GARBA",
+    wp_note: "Astuce : clique sur « Télécharger / Imprimer en PDF » puis choisis « Enregistrer au format PDF » dans ta boîte d'impression.",
     buy_title: "Comment acheter $GARBA",
     buy_sub: "4 étapes simples. Moins de 5 minutes.",
     step1_title: "Installe Phantom",
@@ -481,6 +615,7 @@ const I18N = {
     nav_about: "About",
     nav_tokenomics: "Tokenomics",
     nav_transparency: "Transparency",
+    nav_whitepaper: "Whitepaper",
     nav_buy: "Buy",
     nav_community: "Community",
     hero_badge: "🚀 Cultural memecoin on Solana",
@@ -493,6 +628,7 @@ const I18N = {
     about_p1: "<strong>$GARBA</strong> is a memecoin born in Abidjan, inspired by garba — the street food that brings people together, feeds them, and makes Côte d'Ivoire vibrate.",
     about_p2: "No return promises. No fake roadmap. No made-up \"utility\". Just a <strong>community</strong>, a <strong>culture</strong>, and <strong>memes</strong>.",
     about_p3: "GarbaCoin is the garba of Web3: accessible, popular, authentic. Together we're building the most popular memecoin in West Africa, one meme at a time.",
+    about_wp_btn: "📄 Read the Whitepaper",
     about_cta: "Join the Garbadrome",
     tok_title: "Tokenomics",
     tok_sub: "Simple, transparent, readable. No magic, no hidden vesting.",
@@ -515,6 +651,23 @@ const I18N = {
     trust_4_title: "Verified contract",
     trust_4_link: "View on Solscan →",
     trust_warning: "⚠️ <strong>$GARBA is a memecoin.</strong> It has no financial utility. Only invest what you can afford to lose.",
+    wp_title: "📄 Whitepaper / Litepaper",
+    wp_sub: "GarbaCoin ($GARBA) — Cultural manifesto and technical specifications of the Ivorian memecoin on Solana.",
+    wp_1_title: "1. Abstract",
+    wp_1_desc: "$GARBA is a community-driven cultural memecoin on Solana, inspired by Abidjan's garba. Goal: unite the diaspora and Web3 enthusiasts around a strong African identity, with no return promises.",
+    wp_2_title: "2. Vision & Culture",
+    wp_2_desc: "Garba is a popular, accessible and unifying street food. GarbaCoin brings these values into Web3: accessibility, humor, community and Ivorian authenticity.",
+    wp_3_title: "3. Tokenomics",
+    wp_3_desc: "Fixed supply of 1,000,000,000 $GARBA. 0% creator buy (Fair Launch), 0% trading taxes. Fair public launch via Pump.fun on Solana.",
+    wp_4_title: "4. Transparency & Security",
+    wp_4_desc: "Mint authority revoked, liquidity managed by Pump.fun's bonding curve and automatically migrated upon graduation. No hidden allocation or secret vesting.",
+    wp_5_title: "5. Roadmap",
+    wp_5_desc: "Phase 1: Fair Launch. Phase 2: Garbadrome, meme contests and stickers. Phase 3: DEXScreener/Birdeye visibility and KOLs. Phase 4: cultural events and merch in Abidjan.",
+    wp_6_title: "6. Disclaimer",
+    wp_6_desc: "$GARBA is a memecoin with no financial utility and no expected return. It is a cultural and experimental project. Only invest what you can afford to lose. DYOR.",
+    wp_print_btn: "📥 Download / Print as PDF",
+    wp_buy_btn: "💰 Buy $GARBA",
+    wp_note: "Tip: click \"Download / Print as PDF\" then choose \"Save as PDF\" in your print dialog.",
     buy_title: "How to buy $GARBA",
     buy_sub: "4 simple steps. Under 5 minutes.",
     step1_title: "Install Phantom",
