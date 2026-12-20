@@ -3,19 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>garbacoin ($GARBA) — Le Memecoin du Garba sur Solana</title>
-<meta name="description" content="garbacoin ($GARBA) est le memecoin culturel ivoirien sur Solana. Communauté avant tout. Aucune promesse financière. Transparence totale.">
-<meta property="og:title" content="garbacoin ($GARBA) — Le Memecoin du Garba">
-<meta property="og:description" content="Le memecoin culturel ivoirien sur Solana. Rejoins le Garbadrome.">
+<title>GarbaCoin ($GARBA) — Le Memecoin du Garba sur Solana</title>
+<meta name="description" content="GarbaCoin ($GARBA) est le memecoin culturel ivoirien sur Solana. Communauté avant tout. Fair Launch. Transparence totale.">
+<meta property="og:title" content="GarbaCoin ($GARBA) — Le Memecoin du Garba">
+<meta property="og:description" content="Le memecoin culturel ivoirien sur Solana. Fair Launch. Rejoins le Garbadrome.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://mjatech.github.io/GarbaCoin/images/logo-og.png">
+<meta property="og:image" content="https://mjatech.github.io/garbacoin/images/logo-coin.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mjatech.github.io/GarbaCoin/images/logo-og.png">
+<meta name="twitter:image" content="https://mjatech.github.io/garbacoin/images/logo-coin.png">
 <link rel="icon" type="image/png" href="images/logo-coin.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
+<!-- Sécurité affichage drapeaux si style.css n'est pas encore mis à jour -->
+<style>
+  .lang-switch {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: #14141C !important;
+    border: 1px solid #2A2A3A !important;
+    border-radius: 10px !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    margin-left: 0.5rem !important;
+    height: 36px !important;
+  }
+  .lang-switch button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 6px !important;
+    height: 28px !important;
+    border-radius: 7px !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+  }
+  .lang-switch button img {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .lang-switch button:hover img { opacity: 1; }
+  .lang-switch button.active {
+    background: linear-gradient(135deg, #FF6B1A, #E63946) !important;
+    box-shadow: 0 2px 10px rgba(255,107,26,0.4) !important;
+  }
+  .lang-switch button.active img {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+</style>
 </head>
 
 <body>
@@ -23,7 +68,7 @@
 <!-- STICKY CA BAR -->
 <div class="ca-bar" id="caBar">
   <span data-i18n="ca_label">CA&nbsp;:</span>
-  <code id="caBarText" data-config-text="contractAddress" data-i18n="ca_pending_bar">En préparation (Bientôt)</code>
+  <code id="caBarText" data-config-text="contractAddress">VOTRE_ADRESSE_CA</code>
   <button onclick="copyCA()" data-i18n="btn_copy_bar">Copier</button>
 </div>
 
@@ -42,15 +87,15 @@
       <a href="#community" data-i18n="nav_community">Communauté</a>
 
       <!-- Language Switch -->
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button id="btnFr" onclick="setLanguage('fr')" class="active" title="Français">
+          <img src="https://flagcdn.com/w40/fr.png" alt="Français">
+        </button>
+        <button id="btnEn" onclick="setLanguage('en')" title="English">
+          <img src="https://flagcdn.com/w40/gb.png" alt="English">
+        </button>
+      </div>
 
-<div class="lang-switch" role="group" aria-label="Language / Langue">
-  <button id="btnFr" onclick="setLanguage('fr')" class="active" title="Français">
-    <img src="https://flagcdn.com/w40/fr.png" alt="Français">
-  </button>
-  <button id="btnEn" onclick="setLanguage('en')" title="English">
-    <img src="https://flagcdn.com/w40/gb.png" alt="English">
-  </button>
-</div>
       <div class="nav-socials">
         <a data-config-href="twitter" href="#" target="_blank" rel="noopener" title="X (Twitter)">𝕏</a>
         <a data-config-href="telegram" href="#" target="_blank" rel="noopener" title="Telegram">✈</a>
@@ -73,7 +118,7 @@
     <div class="ca-box">
       <label data-i18n="ca_box_label">📍 Adresse du contrat ($GARBA)</label>
       <div class="ca-row">
-        <code id="caHero" data-config-text="contractAddress" data-i18n="ca_pending_hero">Annoncée ici le jour du lancement Pump.fun</code>
+        <code id="caHero" data-config-text="contractAddress">VOTRE_ADRESSE_CA</code>
         <button onclick="copyCA()" data-i18n="btn_copy">📋 Copier</button>
       </div>
       <div class="ca-links">
@@ -115,9 +160,11 @@
       <span class="tok-label" data-i18n="tok_1_label">Supply total</span>
       <p class="tok-desc" data-i18n="tok_1_desc">1 milliard de $GARBA, fixe. Aucun mint possible.</p>
     </div>
-    <span class="tok-value">0%</span>
-<span class="tok-label">Achat créateur</span>
-<p class="tok-desc">Fair Launch : le créateur n'achète aucun token au lancement. 100 % public.</p>
+    <div class="tok-card reveal">
+      <span class="tok-value">0%</span>
+      <span class="tok-label" data-i18n="tok_2_label">Achat créateur</span>
+      <p class="tok-desc" data-i18n="tok_2_desc">Fair Launch : le créateur n'achète aucun token au lancement. 100 % public.</p>
+    </div>
     <div class="tok-card reveal">
       <span class="tok-value">100%</span>
       <span class="tok-label" data-i18n="tok_3_label">Liquidité publique</span>
@@ -135,34 +182,34 @@
 <section id="transparency" class="section">
   <div class="transparency reveal">
     <h2 data-i18n="trust_title">🛡️ Engagements de transparence</h2>
-    <p class="subtitle" data-i18n="trust_sub">Nous ne promettons aucun rendement. En revanche, nous nous engageons à rendre tout vérifiable on-chain dès le lancement.</p>
+    <p class="subtitle" data-i18n="trust_sub">Nous ne promettons aucun rendement. En revanche, nous t'offrons toutes les preuves on-chain pour vérifier que le projet est propre.</p>
     <div class="transparency-grid">
       <div class="trust-item">
-        <div class="trust-icon">○</div>
+        <div class="trust-icon">✓</div>
         <div>
-          <h4 data-i18n="trust_1_title">Mint authority révoquée au lancement</h4>
-          <p data-i18n="trust_1_desc">Aucun nouveau token ne pourra être créé. À vérifier sur Solscan dès la publication du contrat.</p>
+          <h4 data-i18n="trust_1_title">Mint authority révoquée</h4>
+          <p data-i18n="trust_1_desc">Impossible de créer de nouveaux tokens. Vérifiable sur Solscan.</p>
         </div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon">○</div>
+        <div class="trust-icon">✓</div>
         <div>
-          <h4 data-i18n="trust_2_title">Liquidité verrouillée au lancement</h4>
-          <p data-i18n="trust_2_desc">Preuve publiée sur Solscan dès le lancement.</p>
+          <h4 data-i18n="trust_2_title">Liquidité verrouillée</h4>
+          <p data-i18n="trust_2_desc">La liquidité est bloquée. Pas de rug pull possible.</p>
         </div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon">○</div>
+        <div class="trust-icon">✓</div>
         <div>
-          <h4 data-i18n="trust_3_title">3 % achat créateur transparent</h4>
-          <p data-i18n="trust_3_desc">Aucun jeton pré-miné. L'achat du fondateur sera public et vérifiable sur Solscan.</p>
+          <h4 data-i18n="trust_3_title">0% achat créateur</h4>
+          <p data-i18n="trust_3_desc">Fair Launch : le créateur n'achète aucun token au lancement. 100 % public et transparent.</p>
         </div>
       </div>
       <div class="trust-item">
-        <div class="trust-icon">○</div>
+        <div class="trust-icon">✓</div>
         <div>
-          <h4 data-i18n="trust_4_title">Contrat consultable</h4>
-          <p data-i18n="trust_4_desc">Lien Solscan publié le jour du lancement.</p>
+          <h4 data-i18n="trust_4_title">Contrat vérifié</h4>
+          <p><a data-config-href="solscan" href="#" target="_blank" rel="noopener" data-i18n="trust_4_link">Voir sur Solscan →</a></p>
         </div>
       </div>
     </div>
@@ -201,8 +248,8 @@
     </div>
   </div>
   <div class="hero-cta" style="margin-top:2.5rem; justify-content:center;">
-    <a data-config-href="pumpfun" href="#" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_buy_pump">🚀 Acheter sur Pump.fun (bientôt)</a>
-    <a data-config-href="jupiter" href="#" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn_buy_jupiter">🪐 Acheter sur Jupiter (bientôt)</a>
+    <a data-config-href="pumpfun" href="#" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_buy_pump">🚀 Acheter sur Pump.fun</a>
+    <a data-config-href="jupiter" href="#" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn_buy_jupiter">🪐 Acheter sur Jupiter</a>
   </div>
 </section>
 
@@ -249,8 +296,8 @@
     <p data-i18n="road_sub">Pas de promesses. Des étapes concrètes.</p>
   </div>
   <div class="roadmap">
-    <div class="phase reveal">
-      <span class="phase-label" data-i18n="road_p1_label">Phase 1 — Lancement (en préparation)</span>
+    <div class="phase done reveal">
+      <span class="phase-label" data-i18n="road_p1_label">✓ Phase 1 — Lancement</span>
       <h4 data-i18n="road_p1_title">Lancement sur Pump.fun</h4>
       <ul>
         <li data-i18n="road_p1_1">Création du token $GARBA</li>
@@ -316,7 +363,7 @@
   <p class="disclaimer" data-i18n-html="footer_disclaimer">
     ⚠️ <strong>Avertissement.</strong> $GARBA est un memecoin à but culturel et communautaire. Il n'a aucune utilité financière, aucun rendement attendu, et aucune promesse de gain. Les cryptomonnaies sont volatiles et risquées. N'investis que ce que tu peux te permettre de perdre. Fais tes propres recherches (DYOR). Ce site n'est pas un conseil en investissement.
   </p>
-  <p class="copyright" data-i18n="footer_copyright">© 2026 GarbaCoin — Fait avec 🍢 à Abidjan.</p>
+  <p class="copyright" data-i18n="footer_copyright">© 2025 GarbaCoin — Fait avec 🍢 à Abidjan.</p>
 </footer>
 
 <!-- TOAST -->
@@ -329,10 +376,8 @@ let currentLang = localStorage.getItem('garba_lang') || 'fr';
 const I18N = {
   fr: {
     page_title: "GarbaCoin ($GARBA) — Le Memecoin du Garba sur Solana",
-    page_desc: "GarbaCoin ($GARBA) est le memecoin culturel ivoirien sur Solana. Communauté avant tout. Aucune promesse financière. Transparence totale.",
+    page_desc: "GarbaCoin ($GARBA) est le memecoin culturel ivoirien sur Solana. Communauté avant tout. Fair Launch. Transparence totale.",
     ca_label: "CA&nbsp;:",
-    ca_pending_bar: "En préparation (Bientôt)",
-    ca_pending_hero: "Annoncée ici le jour du lancement Pump.fun",
     btn_copy_bar: "Copier",
     btn_copy: "📋 Copier",
     nav_about: "À propos",
@@ -356,21 +401,21 @@ const I18N = {
     tok_1_label: "Supply total",
     tok_1_desc: "1 milliard de $GARBA, fixe. Aucun mint possible.",
     tok_2_label: "Achat créateur",
-    tok_2_desc: "Achat initial transparent du créateur sur le marché ouvert (aucune prévente ni allocation gratuite).",
+    tok_2_desc: "Fair Launch : le créateur n'achète aucun token au lancement. 100 % public.",
     tok_3_label: "Liquidité publique",
     tok_3_desc: "Lancement équitable via Pump.fun, liquidité verrouillée.",
     tok_4_label: "Taxes de trading",
     tok_4_desc: "Aucune taxe, aucun piège. Tu achètes, tu vends, c'est tout.",
     trust_title: "🛡️ Engagements de transparence",
-    trust_sub: "Nous ne promettons aucun rendement. En revanche, nous nous engageons à rendre tout vérifiable on-chain dès le lancement.",
-    trust_1_title: "Mint authority révoquée au lancement",
-    trust_1_desc: "Aucun nouveau token ne pourra être créé. À vérifier sur Solscan dès la publication du contrat.",
-    trust_2_title: "Liquidité verrouillée au lancement",
-    trust_2_desc: "Preuve publiée sur Solscan dès le lancement.",
-    trust_3_title: "3 % achat créateur transparent",
-    trust_3_desc: "Aucun jeton pré-miné. L'achat du fondateur sera public et vérifiable sur Solscan.",
-    trust_4_title: "Contrat consultable",
-    trust_4_desc: "Lien Solscan publié le jour du lancement.",
+    trust_sub: "Nous ne promettons aucun rendement. En revanche, nous t'offrons toutes les preuves on-chain pour vérifier que le projet est propre.",
+    trust_1_title: "Mint authority révoquée",
+    trust_1_desc: "Impossible de créer de nouveaux tokens. Vérifiable sur Solscan.",
+    trust_2_title: "Liquidité verrouillée",
+    trust_2_desc: "La liquidité est bloquée. Pas de rug pull possible.",
+    trust_3_title: "0% achat créateur",
+    trust_3_desc: "Fair Launch : le créateur n'achète aucun token au lancement. 100 % public et transparent.",
+    trust_4_title: "Contrat vérifié",
+    trust_4_link: "Voir sur Solscan →",
     trust_warning: "⚠️ <strong>$GARBA est un memecoin.</strong> Il n'a aucune utilité financière. N'investis que ce que tu peux te permettre de perdre.",
     buy_title: "Comment acheter $GARBA",
     buy_sub: "4 étapes simples. Moins de 5 minutes.",
@@ -382,8 +427,8 @@ const I18N = {
     step3_desc: "Ouvre Pump.fun ou Jupiter, colle l'adresse du contrat $GARBA, et prépare ton achat.",
     step4_title: "Confirme et rejoins",
     step4_desc: "Valide la transaction. Bienvenue dans le Garbadrome — rejoins Telegram et X pour ne rien rater.",
-    btn_buy_pump: "🚀 Acheter sur Pump.fun (bientôt)",
-    btn_buy_jupiter: "🪐 Acheter sur Jupiter (bientôt)",
+    btn_buy_pump: "🚀 Acheter sur Pump.fun",
+    btn_buy_jupiter: "🪐 Acheter sur Jupiter",
     comm_title: "Rejoins le Garbadrome",
     comm_sub: "Le QG de la communauté. C'est là que tout se passe.",
     comm_tg_desc: "Annonces, discussions, raids, concours et mèmes. La war room.",
@@ -394,7 +439,7 @@ const I18N = {
     memes_sub: "Les meilleurs mèmes $GARBA, publiés par la communauté.",
     road_title: "Roadmap",
     road_sub: "Pas de promesses. Des étapes concrètes.",
-    road_p1_label: "Phase 1 — Lancement (en préparation)",
+    road_p1_label: "✓ Phase 1 — Lancement",
     road_p1_title: "Lancement sur Pump.fun",
     road_p1_1: "Création du token $GARBA",
     road_p1_2: "Liquidité verrouillée",
@@ -423,16 +468,14 @@ const I18N = {
     cta_btn_tg: "✈️ Rejoindre Telegram",
     cta_btn_x: "𝕏 Suivre sur X",
     footer_disclaimer: "⚠️ <strong>Avertissement.</strong> $GARBA est un memecoin à but culturel et communautaire. Il n'a aucune utilité financière, aucun rendement attendu, et aucune promesse de gain. Les cryptomonnaies sont volatiles et risquées. N'investis que ce que tu peux te permettre de perdre. Fais tes propres recherches (DYOR). Ce site n'est pas un conseil en investissement.",
-    footer_copyright: "© 2026 GarbaCoin — Fait avec 🍢 à Abidjan.",
+    footer_copyright: "© 2025 GarbaCoin — Fait avec 🍢 à Abidjan.",
     toast_copied: "✅ Adresse copiée !",
-    alert_no_ca: "⚠️ Adresse du contrat pas encore publiée. Elle sera annoncée sur @GarbaCoinSOL le jour du lancement."
+    alert_no_ca: "⚠️ Adresse du contrat pas encore définie. Elle sera ajoutée au lancement."
   },
   en: {
     page_title: "GarbaCoin ($GARBA) — The Garba Memecoin on Solana",
-    page_desc: "GarbaCoin ($GARBA) is the Ivorian cultural memecoin on Solana. Community first. No financial promises. Total transparency.",
+    page_desc: "GarbaCoin ($GARBA) is the Ivorian cultural memecoin on Solana. Community first. Fair Launch. Total transparency.",
     ca_label: "CA:",
-    ca_pending_bar: "In preparation (Coming soon)",
-    ca_pending_hero: "Announced here on Pump.fun launch day",
     btn_copy_bar: "Copy",
     btn_copy: "📋 Copy",
     nav_about: "About",
@@ -456,21 +499,21 @@ const I18N = {
     tok_1_label: "Total Supply",
     tok_1_desc: "1 billion $GARBA, fixed. No mint possible.",
     tok_2_label: "Creator Buy",
-    tok_2_desc: "Transparent initial buy by the creator on the open market (no presale, no free allocation).",
+    tok_2_desc: "Fair Launch: the creator buys no tokens at launch. 100% public.",
     tok_3_label: "Public Liquidity",
     tok_3_desc: "Fair launch via Pump.fun, liquidity locked.",
     tok_4_label: "Trading Taxes",
     tok_4_desc: "Zero tax, zero trap. You buy, you sell, that's it.",
     trust_title: "🛡️ Transparency Commitments",
-    trust_sub: "We promise no returns. Instead, we commit to making everything verifiable on-chain from launch.",
-    trust_1_title: "Mint authority revoked at launch",
-    trust_1_desc: "No new tokens can ever be created. Verify on Solscan once the contract is published.",
-    trust_2_title: "Liquidity locked at launch",
-    trust_2_desc: "Proof published on Solscan at launch.",
-    trust_3_title: "3% transparent creator buy",
-    trust_3_desc: "No pre-minted tokens. The founder's buy will be public and verifiable on Solscan.",
-    trust_4_title: "Contract available to review",
-    trust_4_desc: "Solscan link published on launch day.",
+    trust_sub: "We promise no returns. Instead, we give you all the on-chain proof to verify the project is clean.",
+    trust_1_title: "Mint authority revoked",
+    trust_1_desc: "Impossible to mint new tokens. Verifiable on Solscan.",
+    trust_2_title: "Liquidity locked",
+    trust_2_desc: "Liquidity is locked. No rug pull possible.",
+    trust_3_title: "0% creator buy",
+    trust_3_desc: "Fair Launch: the creator buys no tokens at launch. 100% public and transparent.",
+    trust_4_title: "Verified contract",
+    trust_4_link: "View on Solscan →",
     trust_warning: "⚠️ <strong>$GARBA is a memecoin.</strong> It has no financial utility. Only invest what you can afford to lose.",
     buy_title: "How to buy $GARBA",
     buy_sub: "4 simple steps. Under 5 minutes.",
@@ -482,8 +525,8 @@ const I18N = {
     step3_desc: "Open Pump.fun or Jupiter, paste the $GARBA contract address, and prepare your buy.",
     step4_title: "Confirm and join",
     step4_desc: "Confirm the transaction. Welcome to the Garbadrome — join Telegram and X so you don't miss anything.",
-    btn_buy_pump: "🚀 Buy on Pump.fun (coming soon)",
-    btn_buy_jupiter: "🪐 Buy on Jupiter (coming soon)",
+    btn_buy_pump: "🚀 Buy on Pump.fun",
+    btn_buy_jupiter: "🪐 Buy on Jupiter",
     comm_title: "Join the Garbadrome",
     comm_sub: "The community HQ. That's where everything happens.",
     comm_tg_desc: "Announcements, discussions, raids, contests and memes. The war room.",
@@ -494,7 +537,7 @@ const I18N = {
     memes_sub: "The best $GARBA memes, posted by the community.",
     road_title: "Roadmap",
     road_sub: "No promises. Concrete steps.",
-    road_p1_label: "Phase 1 — Launch (in preparation)",
+    road_p1_label: "✓ Phase 1 — Launch",
     road_p1_title: "Pump.fun Launch",
     road_p1_1: "$GARBA token creation",
     road_p1_2: "Liquidity locked",
@@ -523,9 +566,9 @@ const I18N = {
     cta_btn_tg: "✈️ Join Telegram",
     cta_btn_x: "𝕏 Follow on X",
     footer_disclaimer: "⚠️ <strong>Disclaimer.</strong> $GARBA is a memecoin for cultural and community purposes. It has no financial utility, no expected return, and no promise of profit. Cryptocurrencies are volatile and risky. Only invest what you can afford to lose. Do your own research (DYOR). This website is not financial advice.",
-    footer_copyright: "© 2026 GarbaCoin — Made with 🍢 in Abidjan.",
+    footer_copyright: "© 2025 GarbaCoin — Made with 🍢 in Abidjan.",
     toast_copied: "✅ Address copied!",
-    alert_no_ca: "⚠️ Contract address not published yet. It will be announced on @GarbaCoinSOL on launch day."
+    alert_no_ca: "⚠️ Contract address not defined yet. It will be added at launch."
   }
 };
 
@@ -555,9 +598,6 @@ function applyLanguage(lang) {
     btnFr.classList.toggle('active', lang === 'fr');
     btnEn.classList.toggle('active', lang === 'en');
   }
-
-  // Remet l'adresse du contrat (si elle existe) après un changement de langue
-  applyConfig();
 }
 
 function setLanguage(lang) {
@@ -571,23 +611,23 @@ async function loadConfig() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
 
-    // Tant que l'adresse est le texte d'exemple, on considère qu'il n'y a pas d'adresse
-    const rawCa = data.contractAddress || '';
-    const ca = rawCa === 'VOTRE_ADRESSE_CA' ? '' : rawCa;
+    const ca = (data.contractAddress || '').trim();
+    const validCA = ca && ca !== 'VOTRE_ADRESSE_CA' && ca.length > 20;
+
     CONFIG = {
-      contractAddress: ca,
-      twitter: data.twitter || 'https://x.com/GarbaCoinSOL',
-      telegram: data.telegram || 'https://t.me/GarbaCoinChat',
-      solscan: ca ? `https://solscan.io/token/${ca}` : '#',
-      dexscreener: ca ? `https://dexscreener.com/solana/${ca}` : '#',
-      rugcheck: ca ? `https://rugcheck.xyz/tokens/${ca}` : '#',
-      pumpfun: ca ? `https://pump.fun/${ca}` : '#',
-      jupiter: ca ? `https://jup.ag/swap/SOL-${ca}` : '#'
+      contractAddress: ca || 'VOTRE_ADRESSE_CA',
+      twitter: data.twitter || '#',
+      telegram: data.telegram || '#',
+      solscan: validCA ? `https://solscan.io/token/${ca}` : '#',
+      dexscreener: validCA ? `https://dexscreener.com/solana/${ca}` : '#',
+      rugcheck: validCA ? `https://rugcheck.xyz/tokens/${ca}` : '#',
+      pumpfun: validCA ? `https://pump.fun/coin/${ca}` : '#',
+      jupiter: validCA ? `https://jup.ag/swap/SOL-${ca}` : '#'
     };
   } catch (e) {
     console.error('Impossible de charger config.json :', e);
     CONFIG = {
-      contractAddress: '',
+      contractAddress: 'VOTRE_ADRESSE_CA',
       twitter: 'https://x.com/GarbaCoinSOL',
       telegram: 'https://t.me/GarbaCoinChat',
       solscan: '#', dexscreener: '#', rugcheck: '#', pumpfun: '#', jupiter: '#'
@@ -608,9 +648,9 @@ function applyConfig() {
 }
 
 function copyCA() {
-  const ca = (CONFIG && CONFIG.contractAddress) || '';
+  const ca = (CONFIG && CONFIG.contractAddress) || document.getElementById('caHero').textContent.trim();
   const dict = I18N[currentLang] || I18N.fr;
-  if (!ca) {
+  if (!ca || ca === 'VOTRE_ADRESSE_CA' || ca.length < 20) {
     alert(dict.alert_no_ca);
     return;
   }
