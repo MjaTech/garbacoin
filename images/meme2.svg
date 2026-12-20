@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#060612"/>
+  <circle cx="120" cy="120" r="3" fill="#fff"/><circle cx="480" cy="90" r="2" fill="#fff"/>
+  <circle cx="520" cy="320" r="3" fill="#fff"/><circle cx="90" cy="420" r="2" fill="#fff"/>
+  <circle cx="450" cy="500" r="2.5" fill="#fff"/>
+  <text x="300" y="75" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="56" fill="#FFD700" stroke="#000" stroke-width="6" paint-order="stroke">TO THE MOON</text>
+  <g transform="translate(300 330)">
+    <path d="M-60 -90 L0 -220 L60 -90 Z" fill="#FF6B1A"/>
+    <rect x="-55" y="-90" width="110" height="160" rx="18" fill="#E63946"/>
+    <circle cx="0" cy="-20" r="42" fill="#FFD700" stroke="#fff" stroke-width="6"/>
+    <text x="0" y="-8" text-anchor="middle" font-weight="bold" font-size="30" fill="#1a0a00">🍢</text>
+    <path d="M-55 70 L-100 120 L-40 90 Z" fill="#FFA040"/>
+    <path d="M55 70 L100 120 L40 90 Z" fill="#FFA040"/>
+    <ellipse cx="0" cy="95" rx="28" ry="45" fill="#FFD700"/>
+  </g>
+  <text x="300" y="560" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="34" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke">$GARBA DÉCOLLE 🚀</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111"/><stop offset="100%" stop-color="#2b1400"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <text x="300" y="85" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="58" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke">DIAMOND HANDS</text>
+  <text x="300" y="330" text-anchor="middle" font-size="150">💎🙌</text>
+  <circle cx="300" cy="455" r="58" fill="#FFD700" stroke="#FF6B1A" stroke-width="8"/>
+  <text x="300" y="476" text-anchor="middle" font-size="46">🍢</text>
+  <text x="300" y="570" text-anchor="middle" font-family="Impact,sans-serif" font-size="34" fill="#FFD700" stroke="#000" stroke-width="5" paint-order="stroke">JE GARDE MES $GARBA</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#120800"/>
+  <circle cx="300" cy="260" r="170" fill="#FF6B1A" opacity="0.2"/>
+  <text x="300" y="90" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-size="46" fill="#FFD700" stroke="#000" stroke-width="5" paint-order="stroke">WAGMI GARBADROME</text>
+  <text x="300" y="290" text-anchor="middle" font-size="150">🤝🍢🤝</text>
+  <text x="300" y="410" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="28" fill="#fff">Le garba ne se mange pas seul.</text>
+  <text x="300" y="455" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#A0A0B0">Partage un mème. Ramène un ami.</text>
+  <rect x="170" y="495" width="260" height="55" rx="14" fill="#FF6B1A"/>
+  <text x="300" y="531" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="#fff">$GARBA — SOLANA</text>
+</svg>

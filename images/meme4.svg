@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#0A0A0F"/>
+  <rect x="20" y="20" width="560" height="260" rx="18" fill="#14141C" stroke="#2A2A3A" stroke-width="4"/>
+  <text x="300" y="65" text-anchor="middle" font-family="Impact,sans-serif" font-size="30" fill="#A0A0B0">AVANT : GALÈRE &amp; FRIS</text>
+  <text x="300" y="180" text-anchor="middle" font-size="95">😫💸</text>
+  <text x="300" y="240" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#A0A0B0">Frais énormes, plateformes bloquées</text>
+  <rect x="20" y="310" width="560" height="270" rx="18" fill="#2a1205" stroke="#FF6B1A" stroke-width="4"/>
+  <text x="300" y="355" text-anchor="middle" font-family="Impact,sans-serif" font-size="30" fill="#FFD700">APRÈS : $GARBA SUR SOLANA</text>
+  <text x="300" y="470" text-anchor="middle" font-size="95">🐟🍢🚀</text>
+  <text x="300" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="24" fill="#FFA040">5 secondes. 0,01 SOL. Une vibe.</text>
+</svg>
